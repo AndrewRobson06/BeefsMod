@@ -23,7 +23,7 @@ namespace BeefsMod.Content.Items.Armor
             Item.height = 18;
             Item.value = Item.sellPrice(gold: 14, silver: 48);
             Item.rare = ItemRarityID.LightRed;
-            Item.defense = 12;
+            Item.defense = 9;
         }
 
         public override void UpdateEquip(Player player)

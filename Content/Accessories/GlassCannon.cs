@@ -21,7 +21,7 @@ namespace BeefsMod.Content.Accessories
 
             Item.value = Item.sellPrice(silver: 60);
 
-            Item.rare = ItemRarityID.LightRed;
+            Item.rare = ItemRarityID.Yellow;
 
             Item.accessory = true;
             Item.defense = -50;
@@ -41,20 +41,11 @@ namespace BeefsMod.Content.Accessories
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.AdamantiteBar, 15)
-                .AddIngredient(ItemID.SoulofLight, 10)
-                .AddIngredient(ItemID.SoulofNight, 10)
-                .AddIngredient(ItemID.Glass, 20)
-                .AddIngredient(ItemID.Bone, 15)
-                .AddTile(TileID.MythrilAnvil)
-                .Register();
-
-            CreateRecipe()
-                .AddIngredient(ItemID.TitaniumBar, 15)
-                .AddIngredient(ItemID.SoulofLight, 10)
-                .AddIngredient(ItemID.SoulofNight, 10)
-                .AddIngredient(ItemID.Glass, 20)
-                .AddIngredient(ItemID.Bone, 15)
+                .AddIngredient(ModContent.ItemType<GlassCharm>())
+                .AddIngredient(ItemID.ChlorophyteBar, 25)
+                .AddIngredient(ItemID.SoulofMight, 20)
+                .AddIngredient(ItemID.SoulofFright, 20)
+                .AddIngredient(ItemID.Ectoplasm, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
 

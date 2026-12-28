@@ -524,7 +524,7 @@ Items: {
 			50% increased damage
 			15% increased critical strike chance
 			100% reduced damage reduction
-			-40 defence
+			-50 defence
 			You are unable to use healing potions
 			'''
 	}
@@ -541,11 +541,27 @@ Items: {
 
 	PargasiteLegs: {
 		DisplayName: Pargasite Legs
+		Tooltip:
+			'''
+			10% increased ranged and magic critical strike chance
+			maximum mana increased by 100
+			'''
+	}
+
+	PargasiteChest: {
+		DisplayName: Pargasite Chest
+		Tooltip:
+			'''
+			10% chance to save ammo
+			15% reduced mana cost
+			'''
+	}
+
+	PargasiteHead: {
+		DisplayName: Pargasite Head
 		Tooltip: '''
-		10% increased ranged and magic critical strike chance
-		maximum mana increased by 100
+		14% increased ranged and magic damage
 		'''
-		
 	}
 }
 
@@ -638,6 +654,16 @@ Buffs: {
 	ElbaiteWhipTag: {
 		DisplayName: Elbaite Whip Tag
 		Description: Mods.BeefsMod.Buffs.ElbaiteWhipTag.Description
+	}
+
+	PargasiteMagicBuff: {
+		DisplayName: Pargasite Magic Boost
+		Description: 20% increased magic damage
+	}
+
+	PargasiteRangedBuff: {
+		DisplayName: Pargasite Ranged Boost
+		Description: 20% increased ranged damage
 	}
 }
 

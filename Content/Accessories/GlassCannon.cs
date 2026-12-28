@@ -11,7 +11,6 @@ namespace BeefsMod.Content.Accessories
 {
     public class GlassCannon : ModItem
     {
-        public override string Texture => "BeefsMod/Content/Placeholder";
         public float DamageBonus = 50;
         public int CritBonus = 15;
         public float DamageTakenIncrease = -100;

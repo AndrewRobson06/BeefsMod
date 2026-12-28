@@ -538,6 +538,15 @@ Items: {
 			[c/FF9900:(Dedicated Item)]
 			'''
 	}
+
+	PargasiteLegs: {
+		DisplayName: Pargasite Legs
+		Tooltip: '''
+		10% increased ranged and magic critical strike chance
+		maximum mana increased by 100
+		'''
+		
+	}
 }
 
 Projectiles: {

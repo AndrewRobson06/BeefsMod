@@ -87,5 +87,12 @@ namespace BeefsMod.Content.NPCs.Town
                 "Ivior"
             };
         }
+
+        //button code is pre 1.4.5 will need patched later, or waiyt until tmod updates before continuing with this code 
+        
     }
+
+
+
+
 }

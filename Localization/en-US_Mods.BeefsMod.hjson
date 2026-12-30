@@ -671,4 +671,16 @@ NPCs: {
 	ForbiddenCentipedeBody.DisplayName: Forbidden Centipede Body
 	ForbiddenCentipedeHead.DisplayName: Forbidden Centipede Head
 	ForbiddenCentipedeTail.DisplayName: Forbidden Centipede Tail
+
+	Enchanter: {
+
+	Dialouge: {
+		StandardDialogue1: Hello! Future me add more dialogue later PLACEHOLDER TEXT
+		NurseDialogue: something something nurse cant sure me PLACEHOLDER TEXT
+		WizardDialouge: something something wizard cant help me PLACEHOLDER TEXT
+		InfusionItemRequest: these are the items i need, give me them and i can infuse cettain magical weapons PLACEHOLDER TEXT
+		InfusionItemGiven: thanks boss PLACEHOLDER TEXT
+		InfusionItemMissing: you dont have any items that i need bro PLACEHOLDER TEXT
+	}
+		
 }

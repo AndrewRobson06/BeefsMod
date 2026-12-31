@@ -22,7 +22,7 @@ namespace BeefsMod.Content.Items.Materials
         {
             Item.Size = new(24);
             Item.value = Item.sellPrice(copper: 10);
-            Item.rare = ItemRarityID.Blue;
+            Item.rare = ItemRarityID.White;
 
             Item.maxStack = 9999;
         }

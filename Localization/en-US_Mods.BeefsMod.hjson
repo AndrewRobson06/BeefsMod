@@ -569,7 +569,11 @@ Items: {
 
 	LesserScrollOfArcane: {
 		DisplayName: Lesser Scroll Of Arcane
-		Tooltip: ""
+		Tooltip:
+			'''
+			Can be infused with Light Infusions
+			Infusions can be learned at the Enchanter
+			'''
 	}
 }
 
@@ -624,6 +628,7 @@ Projectiles: {
 	ElbaiteWhipProjectile.DisplayName: Elbaite Whip Projectile
 	PargasiteBurstProjectile.DisplayName: Pargasite Burst Projectile
 	CarnyLifeProjectile.DisplayName: Carny Life Projectile
+	FireInfusionLightProjectile.DisplayName: Fire Infusion Light Projectile
 }
 
 Tiles: {

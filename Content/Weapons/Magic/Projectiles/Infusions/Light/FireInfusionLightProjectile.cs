@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -32,7 +33,7 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
             Projectile.ignoreWater = false;
             Projectile.penetrate = 1;
             //Projectile.aiStyle = 1;
-            //Projectile
+            //Projectile.spee
 
             AIType = ProjectileID.Bullet;
             
@@ -47,6 +48,12 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
                 Dust dust = Main.dust[d];
 
                 dust.noGravity = true;
+            }
+
+            //fix the bug where on the first use of the weapon, a fireball would apper that did not move
+            if (Projectile.velocity.X == 0)
+            {
+                Projectile.Kill();
             }
         }
 

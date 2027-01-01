@@ -3,6 +3,7 @@ using BeefsMod.Content.Items.Materials;
 using BeefsMod.Content.Weapons.Magic.Projectiles;
 using BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light;
 using Microsoft.Xna.Framework;
+using Mono.Cecil;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,7 +30,7 @@ namespace BeefsMod.Content.Weapons.Magic
             Item.rare = ItemRarityID.Green;
             Item.DamageType = DamageClass.Magic;
             Item.useStyle = ItemUseStyleID.Shoot;
-            //Item.damage = 1;
+            Item.damage = 20;
             Item.useTime = 1;
             Item.useAnimation = 1;
             Item.useTurn = true;
@@ -45,9 +46,37 @@ namespace BeefsMod.Content.Weapons.Magic
 
         public override bool CanShoot(Player player)
         {
-            return true;
+            if (lightInfusion != "")
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+
+        public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
+        {
+            if (lightInfusion == "fire")
+            {
+                //damage.Flat = 20;
+            }
+        }
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            if (lightInfusion == "fire")
+            {
+                Item.useTime = 30;
+                Item.useAnimation = 30;
+                Item.shootSpeed = 7f;
+                SoundEngine.PlaySound(SoundID.Item20);
+                type = ModContent.ProjectileType<FireInfusionLightProjectile>();
+                //damage += 5;
+
+            }
+        }
+        /*public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             if (lightInfusion == "fire")
             {
@@ -59,7 +88,7 @@ namespace BeefsMod.Content.Weapons.Magic
             }
 
             return false;
-        }
+        }*/
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
@@ -70,9 +99,20 @@ namespace BeefsMod.Content.Weapons.Magic
                     OverrideColor = new Color(253, 91, 3)
                 };
 
+                tooltips.Add(line);  
+            }
+
+            if (lightInfusion == "")
+            {
+                var line = new TooltipLine(Mod, "Light Infusion", "No infusions currently applied")
+                {
+                    OverrideColor = new Color(70, 70, 70)
+                };
+
                 tooltips.Add(line);
             }
         }
+
 
         public override void AddRecipes()
         {

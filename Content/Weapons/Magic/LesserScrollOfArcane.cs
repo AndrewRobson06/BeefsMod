@@ -35,7 +35,7 @@ namespace BeefsMod.Content.Weapons.Magic
             Item.useAnimation = 1;
             Item.useTurn = true;
             //Item.UseSound = SoundID.Item60;
-            //Item.knockBack = 1f;
+            Item.knockBack = 3f;
             Item.value = Item.sellPrice(gold: 8);
             //Item.shootSpeed = 1f;
             Item.shoot = ProjectileID.PurificationPowder; //temp
@@ -100,7 +100,7 @@ namespace BeefsMod.Content.Weapons.Magic
                 Item.useTime = 7;
                 Item.useAnimation = 7;
                 Item.shootSpeed = 10f;
-                SoundEngine.PlaySound(SoundID.Item28 with { Volume = 0.6f });
+                SoundEngine.PlaySound(SoundID.Item28 with { Volume = 0.5f });
 
                 Vector2 newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(40));
 

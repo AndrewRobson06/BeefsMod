@@ -39,7 +39,7 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
         {
             if (Projectile.timeLeft <= 1)
             {
-                SoundEngine.PlaySound(SoundID.Item50);
+                SoundEngine.PlaySound(SoundID.Item50 with { Volume = 0.5f });
 
                 for (int i = 0; i < 8; i++)
                 {
@@ -66,7 +66,7 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(SoundID.Item50);
+            SoundEngine.PlaySound(SoundID.Item50 with { Volume = 0.5f });
 
             for (int i = 0; i < 2; i++)
             {
@@ -78,7 +78,7 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            SoundEngine.PlaySound(SoundID.Item50);
+            SoundEngine.PlaySound(SoundID.Item50 with { Volume = 0.5f });
 
             for (int i = 0; i < 2; i++)
             {
@@ -88,11 +88,6 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
             }
 
             return true;
-        }
-
-        public override bool PreDraw(ref Color lightColor)
-        {
-            return base.PreDraw(ref lightColor);
         }
     }
 }

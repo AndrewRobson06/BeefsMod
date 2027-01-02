@@ -20,7 +20,7 @@ namespace BeefsMod.Content.Weapons.Magic
 {
     public class LesserScrollOfArcane : ModItem
     {
-        public string lightInfusion = "fire";
+        public string lightInfusion = "ice";
         public string lightInfusionToolTip = "";
         public override void SetDefaults()
         {
@@ -56,11 +56,30 @@ namespace BeefsMod.Content.Weapons.Magic
             }
         }
 
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (lightInfusion == "fire")
+            {
+                mult *= 1.4f;
+            }
+
+            if (lightInfusion == "ice")
+            {
+                reduce *= 0.8f;
+            }
+        }
+
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
         {
             if (lightInfusion == "fire")
             {
-                //damage.Flat = 20;
+                damage.Base = 35;
+            }
+
+            if (lightInfusion == "ice")
+            {
+                
+                damage.Base = 0;
             }
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
@@ -72,8 +91,24 @@ namespace BeefsMod.Content.Weapons.Magic
                 Item.shootSpeed = 7f;
                 SoundEngine.PlaySound(SoundID.Item20);
                 type = ModContent.ProjectileType<FireInfusionLightProjectile>();
-                //damage += 5;
+                //damage += 30;
 
+            }
+
+            if (lightInfusion == "ice")
+            {
+                Item.useTime = 7;
+                Item.useAnimation = 7;
+                Item.shootSpeed = 10f;
+                SoundEngine.PlaySound(SoundID.Item28 with { Volume = 0.6f });
+
+                Vector2 newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(40));
+
+                velocity = newVelocity;
+
+                //damage -= 10;
+
+                type = ModContent.ProjectileType<IceInfusionLightProjectile>();
             }
         }
         /*public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
@@ -100,6 +135,18 @@ namespace BeefsMod.Content.Weapons.Magic
                 };
 
                 tooltips.Add(line);  
+
+                
+            }
+
+            if (lightInfusion == "ice")
+            {
+                var line = new TooltipLine(Mod, "Light Infusion", "Ice Light Infusion: shoot a spread of short ranged icicles")
+                {
+                    OverrideColor = new Color(24, 93, 182)
+                };
+
+                tooltips.Add(line);
             }
 
             if (lightInfusion == "")

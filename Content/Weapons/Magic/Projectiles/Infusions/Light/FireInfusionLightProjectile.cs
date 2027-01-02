@@ -134,7 +134,7 @@ namespace BeefsMod.Content.Weapons.Magic.Projectiles.Infusions.Light
                 Dust.NewDustPerfect(Projectile.Center, DustID.Torch, velocity * 2.5f, 0, default, 1.5f).noGravity = false;
             }
 
-            target.AddBuff(BuffID.OnFire, 300);
+            target.AddBuff(BuffID.OnFire3, 300);
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)

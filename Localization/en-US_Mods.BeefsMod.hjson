@@ -629,6 +629,7 @@ Projectiles: {
 	PargasiteBurstProjectile.DisplayName: Pargasite Burst Projectile
 	CarnyLifeProjectile.DisplayName: Carny Life Projectile
 	FireInfusionLightProjectile.DisplayName: Fire Infusion Light Projectile
+	IceInfusionLightProjectile.DisplayName: Ice Infusion Light Projectile
 }
 
 Tiles: {
